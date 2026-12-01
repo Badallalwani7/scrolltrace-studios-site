@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScrollTrace Studios — Independent Android app studio</title>
-  <meta name="description" content="ScrollTrace Studios is an independent Android app studio from Jabalpur, India. Makers of ScrollTrace: Doomscroll Detox and Stubborn Balls.">
+  <meta name="description" content="ScrollTrace Studios (also written Scroll Trace Studio) is an independent Android app studio in Jabalpur, India, founded by Badal Lalwani. Makers of ScrollTrace: Doomscroll Detox, Stubborn Balls and 3D Arrow Puzzle.">
   <link rel="canonical" href="https://scrolltrace.in/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#000000">
@@ -23,21 +23,75 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ScrollTrace Studios",
-    "url": "https://scrolltrace.in/",
-    "logo": "https://scrolltrace.in/assets/favicon.svg",
-    "email": "badallalwani@scrolltrace.in",
-    "founder": { "@type": "Person", "name": "Badal Lalwani" },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jabalpur",
-      "addressRegion": "Madhya Pradesh",
-      "addressCountry": "IN"
-    },
-    "sameAs": [
-      "https://play.google.com/store/apps/details?id=com.baadalalwani.scrolltrace",
-      "https://app.scrolltrace.in/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://scrolltrace.in/#org",
+        "name": "ScrollTrace Studios",
+        "alternateName": ["Scroll Trace Studios", "Scroll Trace Studio", "ScrollTrace Studio"],
+        "url": "https://scrolltrace.in/",
+        "logo": { "@type": "ImageObject", "url": "https://scrolltrace.in/assets/favicon.svg", "width": 64, "height": 64 },
+        "description": "Independent Android app studio in Jabalpur, India, founded by Badal Lalwani. Makers of ScrollTrace: Doomscroll Detox, Stubborn Balls and 3D Arrow Puzzle.",
+        "email": "badallalwani@scrolltrace.in",
+        "founder": { "@id": "https://scrolltrace.in/badal-lalwani/#person" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jabalpur",
+          "addressRegion": "Madhya Pradesh",
+          "addressCountry": "IN"
+        },
+        "areaServed": "Worldwide",
+        "knowsAbout": ["Android app development", "Digital wellbeing", "Short-form video habits", "Mobile puzzle games"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://scrolltrace.in/#website",
+        "url": "https://scrolltrace.in/",
+        "name": "ScrollTrace Studios",
+        "publisher": { "@id": "https://scrolltrace.in/#org" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://scrolltrace.in/badal-lalwani/#person",
+        "name": "Badal Lalwani",
+        "url": "https://scrolltrace.in/badal-lalwani/",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://scrolltrace.in/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://app.scrolltrace.in/#app",
+        "name": "ScrollTrace: Doomscroll Detox",
+        "alternateName": "ScrollTrace",
+        "url": "https://app.scrolltrace.in/",
+        "operatingSystem": "Android 8.0 or later",
+        "applicationCategory": "HealthApplication",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.baadalalwani.scrolltrace",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "author": { "@id": "https://scrolltrace.in/badal-lalwani/#person" },
+        "publisher": { "@id": "https://scrolltrace.in/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://stubbornballs.scrolltrace.in/#app",
+        "name": "Stubborn Balls",
+        "url": "https://stubbornballs.scrolltrace.in/",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "author": { "@id": "https://scrolltrace.in/badal-lalwani/#person" },
+        "publisher": { "@id": "https://scrolltrace.in/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://arrowpuzzle.scrolltrace.in/#app",
+        "name": "3D Arrow Puzzle",
+        "url": "https://arrowpuzzle.scrolltrace.in/",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "author": { "@id": "https://scrolltrace.in/badal-lalwani/#person" },
+        "publisher": { "@id": "https://scrolltrace.in/#org" }
+      }
     ]
   }
   </script>
@@ -220,6 +274,7 @@
       <nav aria-label="Main">
         <a href="#apps">Apps</a>
         <a href="#about">About</a>
+        <a href="/press/">Press</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -271,6 +326,20 @@
             </div>
           </article>
 
+          <article class="app sb">
+            <div class="app-top">
+              <div class="icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 64 64"><path d="M12 32h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M36 20l14 12-14 12" fill="none" stroke="#0a84ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="tag beta">In testing</span>
+            </div>
+            <h3>3D Arrow Puzzle</h3>
+            <p>An arrow escape puzzle for Android. Work out which arrow can leave first and clear the board.</p>
+            <div class="links">
+              <a href="https://arrowpuzzle.scrolltrace.in/">Game website ↗</a>
+            </div>
+          </article>
+
           <article class="app next">
             <span class="tag">Coming next</span>
             <h3>More on the way</h3>
@@ -285,12 +354,12 @@
         <div class="about">
           <p class="label">About</p>
           <h2>One studio, a few careful apps.</h2>
-          <p><strong>ScrollTrace Studios</strong> is an independent app developer founded by Badal Lalwani in Jabalpur, Madhya Pradesh. We design, build and publish our own Android apps, and we look after them after launch.</p>
+          <p><strong>ScrollTrace Studios</strong> is an independent app developer founded by <a href="/badal-lalwani/">Badal Lalwani</a> in Jabalpur, Madhya Pradesh. We design, build and publish our own Android apps, and we look after them after launch.</p>
           <p>We'd rather ship a handful of apps that do one job well than a catalogue of clones.</p>
         </div>
         <dl class="facts">
           <div><dt>Name</dt><dd>ScrollTrace Studios</dd></div>
-          <div><dt>Founder</dt><dd>Badal Lalwani</dd></div>
+          <div><dt>Founder</dt><dd><a href="/badal-lalwani/">Badal Lalwani</a></dd></div>
           <div><dt>Based in</dt><dd>Jabalpur, Madhya Pradesh, India</dd></div>
           <div><dt>Platform</dt><dd>Android · Google Play</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:badallalwani@scrolltrace.in">badallalwani@scrolltrace.in</a></dd></div>
@@ -312,7 +381,7 @@
   <footer>
     <div class="wrap">
       <span>© <span id="y">2026</span> ScrollTrace Studios · Jabalpur, India</span>
-      <span><a href="https://app.scrolltrace.in/privacy/">ScrollTrace privacy policy</a> · This site sets no cookies</span>
+      <span><a href="/badal-lalwani/">Founder</a> · <a href="/press/">Press kit</a> · <a href="https://app.scrolltrace.in/privacy/">ScrollTrace privacy policy</a> · This site sets no cookies</span>
     </div>
   </footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
