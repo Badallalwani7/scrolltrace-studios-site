@@ -1,0 +1,7 @@
+# ScrollTrace Studios
+
+> Independent Android app studio from Jabalpur, India, founded by Badal Lalwani.
+
+- [ScrollTrace: Doomscroll Detox](https://app.scrolltrace.in/): counts the Reels, Shorts and TikToks you scroll. Full details: https://app.scrolltrace.in/llms.txt
+- [Stubborn Balls](https://stubbornballs.scrolltrace.in/): tilt ball maze puzzle for Android (beta)
+- Contact: badallalwani@scrolltrace.in
