@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScrollTrace Studios — Independent Android app studio</title>
+  <meta name="description" content="ScrollTrace Studios is an independent Android app studio from Jabalpur, India. Makers of ScrollTrace: Doomscroll Detox and Stubborn Balls.">
+  <link rel="canonical" href="https://scrolltrace.in/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#000000">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScrollTrace Studios">
+  <meta property="og:title" content="ScrollTrace Studios — Independent Android app studio">
+  <meta property="og:description" content="Small, focused Android apps and games from Jabalpur, India.">
+  <meta property="og:url" content="https://scrolltrace.in/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ScrollTrace Studios",
+    "url": "https://scrolltrace.in/",
+    "logo": "https://scrolltrace.in/assets/favicon.svg",
+    "email": "badallalwani@scrolltrace.in",
+    "founder": { "@type": "Person", "name": "Badal Lalwani" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Jabalpur",
+      "addressRegion": "Madhya Pradesh",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://play.google.com/store/apps/details?id=com.baadalalwani.scrolltrace",
+      "https://app.scrolltrace.in/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #000;
+      --ink: #fff;
+      --muted: #8d8d93;
+      --dim: #55555b;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --tile: rgba(255, 255, 255, 0.025);
+      --drift: #ff3b30;
+      --drift-soft: rgba(255, 59, 48, 0.14);
+      --focus: #0a84ff;
+      --focus-soft: rgba(10, 132, 255, 0.14);
+      --ok: #30d158;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --max: 1120px;
+      --gutter: clamp(16px, 5vw, 64px);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); background: var(--bg); color: var(--ink);
+      line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    ::selection { background: var(--drift); color: #fff; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+    /* Tile field: a faint grid with a few lit tiles, pure CSS */
+    .field {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(120% 80% at 50% 0%, #000 0 35%, transparent 75%);
+      -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 0 35%, transparent 75%);
+    }
+    .field i {
+      position: absolute; width: 47px; height: 47px; border-radius: 3px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .field i.r { background: var(--drift-soft); }
+    .field i.b { background: var(--focus-soft); }
+    @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .field i { animation: none; opacity: .6; } html { scroll-behavior: auto; } }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(0, 0, 0, .72);
+      backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: .5px solid var(--line);
+    }
+    header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; letter-spacing: -0.05em; font-size: 1.08rem; }
+    .mark { width: 22px; height: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .mark span { border-radius: 2px; }
+    .mark span:nth-child(1) { background: var(--drift); box-shadow: 0 0 10px var(--drift); }
+    .mark span:nth-child(2) { background: var(--drift); opacity: .35; }
+    .mark span:nth-child(3) { background: var(--focus); opacity: .35; }
+    .mark span:nth-child(4) { background: var(--focus); box-shadow: 0 0 10px var(--focus); }
+    .logo small { font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 500; transition: color .2s; }
+    nav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding-top: clamp(72px, 14vw, 150px); padding-bottom: clamp(56px, 9vw, 96px); }
+    .kicker {
+      font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 26px;
+    }
+    .kicker b { color: var(--ok); font-weight: 500; }
+    h1 {
+      font-size: clamp(2.6rem, 8.5vw, 6.2rem); line-height: .98; letter-spacing: -0.055em; font-weight: 900;
+      max-width: 13ch;
+    }
+    h1 .d { color: var(--drift); }
+    h1 .f { color: var(--focus); }
+    .lede { margin-top: 28px; max-width: 56ch; font-size: clamp(1.02rem, 1.6vw, 1.18rem); color: var(--muted); }
+    .lede strong { color: var(--ink); font-weight: 500; }
+    .cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: .92rem;
+      border: .5px solid var(--line-2); transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #fff; }
+    .btn.primary { background: #fff; color: #000; border-color: #fff; }
+
+    /* Sections */
+    section { padding: clamp(56px, 9vw, 104px) 0; border-top: .5px solid var(--line); }
+    .label { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+    h2 { font-size: clamp(1.8rem, 4.4vw, 2.9rem); letter-spacing: -0.045em; line-height: 1.05; font-weight: 900; max-width: 20ch; }
+
+    /* Apps */
+    .apps { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+    .app {
+      position: relative; padding: 26px; border-radius: 20px; background: var(--tile);
+      border: .5px solid var(--line-2); display: flex; flex-direction: column; gap: 14px; min-height: 260px;
+      overflow: hidden;
+    }
+    .app::before {
+      content: ""; position: absolute; inset: -40% -40% auto auto; width: 220px; height: 220px; border-radius: 50%;
+      background: var(--glow); filter: blur(60px); opacity: .55; pointer-events: none;
+    }
+    .app.st { --glow: var(--drift-soft); }
+    .app.sb { --glow: var(--focus-soft); }
+    .app.next { --glow: transparent; border-style: dashed; justify-content: center; align-items: flex-start; }
+    .app-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; border: .5px solid var(--line-2); background: #0b0b0d; }
+    .tag { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: .5px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+    .tag.live { color: var(--ok); border-color: rgba(48, 209, 88, .35); }
+    .tag.beta { color: var(--focus); border-color: rgba(10, 132, 255, .35); }
+    .app h3 { font-size: 1.35rem; letter-spacing: -0.03em; font-weight: 700; }
+    .app p { color: var(--muted); font-size: .96rem; }
+    .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .links a { font-size: .9rem; font-weight: 500; text-decoration: none; border-bottom: .5px solid var(--line-2); padding-bottom: 2px; transition: border-color .2s; }
+    .links a:hover { border-color: #fff; }
+
+    /* About / facts */
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(32px, 6vw, 80px); align-items: start; }
+    .about p { color: var(--muted); margin-top: 18px; max-width: 58ch; }
+    .about p strong { color: var(--ink); font-weight: 500; }
+    dl.facts { border-top: .5px solid var(--line-2); }
+    .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: .5px solid var(--line); }
+    .facts dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding-top: 3px; }
+    .facts dd { font-size: .98rem; overflow-wrap: anywhere; }
+    .facts a { text-decoration: none; border-bottom: .5px solid var(--line-2); }
+    .facts a:hover { border-color: #fff; }
+
+    /* Contact */
+    .contact h2 { max-width: 16ch; }
+    .mail {
+      display: inline-block; margin-top: 26px; font-size: clamp(1.15rem, 3.6vw, 2rem); font-weight: 700; letter-spacing: -0.03em;
+      text-decoration: none; border-bottom: 2px solid var(--drift); padding-bottom: 4px; overflow-wrap: anywhere;
+    }
+    .mail:hover { border-color: var(--focus); }
+    .contact p { margin-top: 18px; color: var(--muted); }
+
+    footer { border-top: .5px solid var(--line); padding: 28px 0 40px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--dim); }
+    footer a { text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 560px) {
+      nav { gap: 16px; }
+      nav a:nth-child(2) { display: none; }
+      .logo small { display: none; }
+      .facts div { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="field" aria-hidden="true">
+    <i class="r" style="top:96px;left:48px"></i>
+    <i class="r" style="top:192px;left:calc(50% + 96px);animation-delay:-2s"></i>
+    <i class="b" style="top:288px;left:calc(100% - 192px);animation-delay:-4s"></i>
+    <i class="r" style="top:48px;left:calc(100% - 336px);animation-delay:-1s"></i>
+    <i class="b" style="top:384px;left:240px;animation-delay:-3s"></i>
+    <i class="b" style="top:144px;left:calc(50% - 240px);animation-delay:-5s"></i>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="ScrollTrace Studios home">
+        <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        ScrollTrace <small>Studios</small>
+      </a>
+      <nav aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <p class="kicker"><span>Independent app studio</span><span>Jabalpur, India</span><span><b>●</b> Shipping on Google Play</span></p>
+      <h1>Small apps. <span class="d">Real</span> <span class="f">focus.</span></h1>
+      <p class="lede"><strong>ScrollTrace Studios</strong> builds focused Android apps and small games, starting with ScrollTrace, which shows people exactly how much short video they scroll each day.</p>
+      <div class="cta">
+        <a class="btn primary" href="#apps">See our apps</a>
+        <a class="btn" href="mailto:badallalwani@scrolltrace.in">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="apps">
+      <div class="wrap">
+        <p class="label">Apps</p>
+        <h2>What we've made so far.</h2>
+
+        <div class="apps">
+          <article class="app st">
+            <div class="app-top">
+              <div class="icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 64 64"><rect x="10" y="10" width="20" height="20" rx="4" fill="#ff3b30"/><rect x="34" y="10" width="20" height="20" rx="4" fill="#ff3b30" opacity=".35"/><rect x="10" y="34" width="20" height="20" rx="4" fill="#0a84ff" opacity=".35"/><rect x="34" y="34" width="20" height="20" rx="4" fill="#0a84ff"/></svg>
+              </div>
+              <span class="tag live">Live on Google Play</span>
+            </div>
+            <h3>ScrollTrace: Doomscroll Detox</h3>
+            <p>Counts every Reel, Short and TikTok you scroll, estimates the time it took, and shows you your real number, so you can decide what to change.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.baadalalwani.scrolltrace" rel="noopener">Get it on Google Play ↗</a>
+              <a href="https://app.scrolltrace.in/">App website ↗</a>
+            </div>
+          </article>
+
+          <article class="app sb">
+            <div class="app-top">
+              <div class="icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="#0a84ff" stroke-width="3"/><circle cx="24" cy="26" r="7" fill="#fff"/><circle cx="42" cy="40" r="7" fill="#0a84ff"/><circle cx="42" cy="22" r="4" fill="none" stroke="#55555b" stroke-width="2.5"/></svg>
+              </div>
+              <span class="tag beta">In beta</span>
+            </div>
+            <h3>Stubborn Balls</h3>
+            <p>A tilt ball maze puzzle for Android. Tilt the board and coax every ball into its hole.</p>
+            <div class="links">
+              <a href="https://stubbornballs.scrolltrace.in/">Join the beta ↗</a>
+            </div>
+          </article>
+
+          <article class="app next">
+            <span class="tag">Coming next</span>
+            <h3>More on the way</h3>
+            <p>New apps will be listed here as they launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap split">
+        <div class="about">
+          <p class="label">About</p>
+          <h2>One studio, a few careful apps.</h2>
+          <p><strong>ScrollTrace Studios</strong> is an independent app developer founded by Badal Lalwani in Jabalpur, Madhya Pradesh. We design, build and publish our own Android apps, and we look after them after launch.</p>
+          <p>We'd rather ship a handful of apps that do one job well than a catalogue of clones.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Name</dt><dd>ScrollTrace Studios</dd></div>
+          <div><dt>Founder</dt><dd>Badal Lalwani</dd></div>
+          <div><dt>Based in</dt><dd>Jabalpur, Madhya Pradesh, India</dd></div>
+          <div><dt>Platform</dt><dd>Android · Google Play</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:badallalwani@scrolltrace.in">badallalwani@scrolltrace.in</a></dd></div>
+          <div><dt>Website</dt><dd><a href="https://scrolltrace.in/">scrolltrace.in</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Questions, feedback or partnerships?</h2>
+        <a class="mail" href="mailto:badallalwani@scrolltrace.in">badallalwani@scrolltrace.in</a>
+        <p>Based in Jabalpur, India (IST, UTC+5:30).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y">2026</span> ScrollTrace Studios · Jabalpur, India</span>
+      <span><a href="https://app.scrolltrace.in/privacy/">ScrollTrace privacy policy</a> · This site sets no cookies</span>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

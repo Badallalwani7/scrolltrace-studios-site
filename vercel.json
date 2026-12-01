@@ -1,0 +1,22 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/about", "destination": "https://app.scrolltrace.in/about/", "permanent": true },
+    { "source": "/about/:path*", "destination": "https://app.scrolltrace.in/about/:path*", "permanent": true },
+    { "source": "/compare", "destination": "https://app.scrolltrace.in/compare/", "permanent": true },
+    { "source": "/compare/:path*", "destination": "https://app.scrolltrace.in/compare/:path*", "permanent": true },
+    { "source": "/how-it-works", "destination": "https://app.scrolltrace.in/how-it-works/", "permanent": true },
+    { "source": "/how-it-works/:path*", "destination": "https://app.scrolltrace.in/how-it-works/:path*", "permanent": true },
+    { "source": "/privacy", "destination": "https://app.scrolltrace.in/privacy/", "permanent": true },
+    { "source": "/privacy/:path*", "destination": "https://app.scrolltrace.in/privacy/:path*", "permanent": true },
+    { "source": "/llms.txt", "destination": "https://app.scrolltrace.in/llms.txt", "permanent": true },
+    { "source": "/assets/site.css", "destination": "https://app.scrolltrace.in/assets/site.css", "permanent": true },
+    { "source": "/assets/site.js", "destination": "https://app.scrolltrace.in/assets/site.js", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}
